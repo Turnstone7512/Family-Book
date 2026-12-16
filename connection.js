@@ -54,7 +54,7 @@ async function loadOwners() {
     if (!res.ok) throw Error();
     const rows = await res.json();
     if (current !== token) return;
-    select.replaceChildren(new Option(rows.length ? '請選擇人員' : '尚未設定帳戶所屬人員', ''));
+    select.replaceChildren(new Option(rows.length ? '請選擇人員' : '尚未設定人員', ''));
     for (const row of rows) select.add(new Option(row.display_name, row.id));
     select.disabled = !rows.length;
   } catch {
