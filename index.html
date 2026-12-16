@@ -1,22 +1,51 @@
 <!doctype html>
 <html lang="zh-Hant">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Family-Book ｜ 連線檢查</title>
-<style>
-body { margin:0; min-height:100svh; display:grid; place-items:center; background:#f5f5ed; color:#173e37; font:16px system-ui }
-main { width:min(75vw,360px); padding:36px; background:white; border-radius:24px; box-shadow:0 12px 48px #14352e10 }
-small { letter-spacing:.14em; color:#527467 }
-h1 { margin:12px 0 28px; font-size:36px }
-p { border-top:1px solid #dae5df; padding:22px 0 8px }
-button { background:#176352; color:white; border:0; border-radius:12px; padding:12px 20px; font:inherit; cursor:pointer }
-button:disabled { opacity:.55 }
-</style>
-<main>
-  <small>BLISSLUCK / 東京</small>
-  <h1>Family-Book</h1>
-  <p role="status">正在檢查 Supabase 連線…</p>
-  <button type="button">重新檢查</button>
-</main>
-<script src="connection.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>幸運福帳本 Family-Book</title>
+  <link rel="stylesheet" href="styles.css?v=20261216-1642">
+  <script defer src="connection.js?v=20261216-1642"></script>
+</head>
+<body class="theme-dashboard">
+  <header class="app-header">
+    <div>
+      <h1>幸運福帳本 Family-Book</h1>
+      <p>記錄每月帳戶餘額，查看家庭財務報表。</p>
+    </div>
+    <nav class="header-actions" hidden aria-label="主功能">
+      <button class="secondary-link" id="reports" aria-controls="reportPanel">產出報表</button>
+      <button class="secondary-link" id="balances" aria-controls="balancePanel">每月輸入帳戶餘額</button>
+    </nav>
+  </header>
+  <div class="auth-bar" hidden>
+    <span id="identity"></span>
+    <button class="secondary-link" id="logout">登出</button>
+  </div>
+  <main>
+    <section id="login">
+      <h2>登入系統</h2>
+      <form>
+        <label>帳號（電子郵件）<input type="email" id="email" autocomplete="username" required></label>
+        <label>密碼<input type="password" id="password" autocomplete="current-password" required></label>
+        <p role="alert" id="error"></p>
+        <button class="secondary-link primary" type="submit">登入</button>
+      </form>
+    </section>
+    <section id="reportPanel" hidden>
+      <h2>產出報表</h2>
+      <p class="empty">目前尚無可產出的報表</p>
+    </section>
+    <section id="balancePanel" hidden>
+      <h2>每月輸入帳戶餘額</h2>
+      <div class="fields">
+        <label>日期（UTC+8）<input type="date" id="day"></label>
+        <label>帳戶所屬人員<select id="owner" disabled></select></label>
+      </div>
+      <p class="meta" id="hint" role="status"></p>
+      <button class="secondary-link" id="retry" hidden>重新載入</button>
+    </section>
+    <div class="page-version">20261216-1642</div>
+  </main>
+</body>
 </html>
