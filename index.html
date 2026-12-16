@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family-Book ｜ 連線檢查</title>
+<style>
+body { margin:0; min-height:100svh; display:grid; place-items:center; background:#f5f5ed; color:#173e37; font:16px system-ui }
+main { width:min(75vw,360px); padding:36px; background:white; border-radius:24px; box-shadow:0 12px 48px #14352e10 }
+small { letter-spacing:.14em; color:#527467 }
+h1 { margin:12px 0 28px; font-size:36px }
+p { border-top:1px solid #dae5df; padding:22px 0 8px }
+button { background:#176352; color:white; border:0; border-radius:12px; padding:12px 20px; font:inherit; cursor:pointer }
+button:disabled { opacity:.55 }
+</style>
+<main>
+  <small>BLISSLUCK / 東京</small>
+  <h1>Family-Book</h1>
+  <p role="status">正在檢查 Supabase 連線…</p>
+  <button type="button">重新檢查</button>
+</main>
+<script src="connection.js"></script>
+</html>
