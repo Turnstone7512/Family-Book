@@ -87,7 +87,7 @@ $('form').onsubmit = async event => {
     if (!data.access_token || !data.user?.email || !data.expires_in) throw Error();
     token = data.access_token;
     expiry = setTimeout(() => signOut('登入已逾時，請重新登入。'), data.expires_in * 1000);
-    $('#identity').textContent = '目前帳號：' + data.user.email;
+    $('#identity').textContent = '目前帳號：' + (data.user.user_metadata?.display_name || data.user.email);
     $('#login').hidden = true;
     $('nav').hidden = $('.auth-bar').hidden = false;
     showPage(false);
